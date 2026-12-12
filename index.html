@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lucille. | لوسيل للعطور الفاخرة — سوريا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF9F6;
+      --surface: #F3EFE9;
+      --card: #FFFFFF;
+      --ink: #141316;
+      --ink-soft: #666169;
+      --gold: #B8935A;
+      --gold-dark: #8E6D3B;
+      --gold-soft: rgba(184, 147, 90, 0.14);
+      --border: rgba(20, 19, 22, 0.09);
+      --glass: rgba(251, 249, 246, 0.82);
+      --success: #217A5A;
+      --danger: #C93B4E;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-sm: 0 6px 24px rgba(20, 19, 22, 0.04);
+      --shadow-md: 0 18px 44px rgba(20, 19, 22, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.55;
+      overflow-x: hidden; padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+    body.preloading { overflow: hidden; height: 100dvh; }
+
+    /* ==================== PRELOADER ==================== */
+    #preloader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #111013; color: #FBF9F6;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.8s var(--ease), visibility 0.8s;
+    }
+    #preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .pre-wordmark {
+      font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700;
+      letter-spacing: 0.03em; color: #FBF9F6;
+      animation: fadeUp 0.9s var(--ease) forwards;
+    }
+    .pre-wordmark span { color: var(--gold); }
+    .pre-sub {
+      font-size: 0.72rem; letter-spacing: 0.34em; color: #B8935A;
+      margin-top: 4px; text-transform: uppercase;
+    }
+    .pre-bar {
+      width: 130px; height: 1.5px; background: rgba(255,255,255,0.14);
+      margin-top: 22px; overflow: hidden;
+    }
+    .pre-bar i {
+      display: block; height: 100%; width: 0%; background: var(--gold);
+      animation: preLoad 1.2s var(--ease) forwards;
+    }
+    @keyframes preLoad { to { width: 100%; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ==================== TOP BAR & HEADER ==================== */
+    .top-strip {
+      background: #141316; color: #F3EFE9; font-size: 0.75rem; font-weight: 500;
+      padding: 8px 14px; text-align: center; letter-spacing: 0.02em;
+    }
+    .top-strip b { color: var(--gold); }
+
+    .header {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1100px; margin: 0 auto; padding: 11px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; line-height: 1; }
+    .brand-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.65rem; font-weight: 700; letter-spacing: -0.01em;
+    }
+    .brand-logo span { color: var(--gold); }
+    .brand-tag { font-size: 0.62rem; letter-spacing: 0.22em; color: var(--ink-soft); margin-top: 2px; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .curr-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--ink);
+      height: 36px; padding: 0 11px; border-radius: 999px; font-family: inherit;
+      font-size: 0.76rem; font-weight: 800; cursor: pointer; transition: 0.25s;
+    }
+    .curr-btn:hover { border-color: var(--gold); color: var(--gold-dark); }
+    .icon-btn {
+      position: relative; background: var(--card); border: 1px solid var(--border);
+      color: var(--ink); width: 38px; height: 38px; border-radius: 50%;
+      display: grid; place-items: center; cursor: pointer; transition: 0.25s;
+    }
+    .icon-btn:hover { border-color: var(--gold); }
+    .badge-dot {
+      position: absolute; top: -3px; left: -3px;
+      background: var(--ink); color: #FFF; min-width: 19px; height: 19px;
+      border-radius: 999px; font-size: 0.68rem; font-weight: 800;
+      display: grid; place-items: center; padding: 0 4px;
+    }
+
+    /* ==================== EDITORIAL HERO ==================== */
+    .hero {
+      position: relative; min-height: 70vh; max-height: 620px;
+      display: flex; align-items: flex-end; overflow: hidden;
+      background: #141316; color: #FFF;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.72; transform: scale(1.03); transition: transform 1.4s var(--ease);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(20,19,22,0.18) 0%, rgba(20,19,22,0.45) 55%, rgba(20,19,22,0.92) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2; max-width: 1100px; width: 100%;
+      margin: 0 auto; padding: 38px 18px 34px;
+    }
+    .hero-kicker {
+      display: inline-block; font-size: 0.74rem; letter-spacing: 0.14em; color: #E8D2AF;
+      border: 1px solid rgba(232, 210, 175, 0.4); padding: 4px 12px; border-radius: 999px;
+      margin-bottom: 12px; background: rgba(20,19,22,0.45); backdrop-filter: blur(8px);
+    }
+    .hero-title {
+      font-size: clamp(1.9rem, 6vw, 3.2rem); font-weight: 900; line-height: 1.18;
+      margin-bottom: 10px; max-width: 580px;
+    }
+    .hero-desc { font-size: 0.92rem; color: rgba(251,249,246,0.84); max-width: 470px; margin-bottom: 22px; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-luxury {
+      background: #FBF9F6; color: #141316; border: none; padding: 12px 24px;
+      border-radius: 999px; font-family: inherit; font-size: 0.88rem; font-weight: 800;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.25s var(--ease), background 0.25s;
+    }
+    .btn-luxury:hover { background: var(--gold); color: #FFF; transform: translateY(-2px); }
+    .btn-outline-light {
+      background: rgba(255,255,255,0.1); color: #FFF; border: 1px solid rgba(255,255,255,0.35);
+      padding: 12px 20px; border-radius: 999px; font-family: inherit; font-size: 0.86rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; backdrop-filter: blur(8px);
+    }
+
+    /* ==================== MAIN CONTAINER & SCENT FINDER ==================== */
+    .container { max-width: 1100px; margin: 0 auto; padding: 26px 16px; }
+
+    .scent-finder {
+      background: var(--card); border: 1px solid var(--border); border-radius: 26px;
+      padding: 20px 18px; margin-bottom: 26px; box-shadow: var(--shadow-sm);
+    }
+    .sf-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .sf-title { font-size: 1.18rem; font-weight: 900; }
+    .sf-sub { font-size: 0.78rem; color: var(--ink-soft); }
+    .sf-row-label { font-size: 0.74rem; font-weight: 800; color: var(--gold-dark); margin: 10px 0 7px; }
+    .pills-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .pills-scroll::-webkit-scrollbar { display: none; }
+    .pill {
+      background: var(--bg); border: 1px solid var(--border); color: var(--ink-soft);
+      padding: 7px 15px; border-radius: 999px; font-family: inherit;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+      transition: all 0.25s var(--ease);
+    }
+    .pill.active {
+      background: var(--ink); color: #FFF; border-color: var(--ink);
+      box-shadow: 0 6px 16px rgba(20,19,22,0.16);
+    }
+        /* ==================== PRODUCT GRID ==================== */
+    .catalog-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; font-size: 0.82rem; color: var(--ink-soft);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 18px; }
+
+    .p-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s;
+    }
+    .p-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(184,147,90,0.45); }
+    .p-media { position: relative; aspect-ratio: 4 / 4.2; overflow: hidden; background: var(--surface); }
+    .p-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.75s var(--ease); }
+    .p-card:hover .p-media img { transform: scale(1.06); }
+    .p-tag {
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+      color: var(--ink); padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 800;
+    }
+    .p-cat-chip {
+      position: absolute; bottom: 12px; left: 12px;
+      background: rgba(20,19,22,0.75); backdrop-filter: blur(8px);
+      color: #F3EFE9; padding: 3px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
+    }
+
+    .p-body { padding: 15px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+    .p-en { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .p-ar { font-size: 0.8rem; color: var(--gold-dark); font-weight: 700; margin-bottom: 6px; }
+    .p-notes { font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 12px; flex: 1; line-height: 1.55; }
+
+    .size-row { display: flex; gap: 7px; margin-bottom: 14px; }
+    .size-btn {
+      flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--ink-soft);
+      padding: 6px 8px; border-radius: 10px; font-family: inherit; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; transition: 0.2s;
+    }
+    .size-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--ink); }
+
+    .p-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .p-price { font-size: 1.05rem; font-weight: 900; color: var(--ink); }
+    .btn-add {
+      background: var(--ink); color: #FFF; border: none; padding: 9px 15px; border-radius: 12px;
+      font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-add:hover { background: var(--gold-dark); }
+    .btn-add:active { transform: scale(0.95); }
+
+    /* ==================== GIFT FEATURE BANNER ==================== */
+    .gift-banner {
+      margin-top: 28px; background: linear-gradient(135deg, #17161B 0%, #2A2422 100%);
+      color: #FBF9F6; border-radius: 26px; padding: 26px 22px; text-align: center;
+      border: 1px solid rgba(184,147,90,0.35);
+    }
+    .gift-banner h3 { font-size: 1.25rem; font-weight: 900; margin-bottom: 6px; color: #E8D2AF; }
+    .gift-banner p { font-size: 0.85rem; color: rgba(251,249,246,0.8); max-width: 480px; margin: 0 auto; }
+
+    /* ==================== SEARCH OVERLAY ==================== */
+    .search-modal {
+      position: fixed; inset: 0; z-index: 130; background: rgba(20,19,22,0.55);
+      backdrop-filter: blur(8px); display: none; align-items: flex-start; justify-content: center; padding: 20px 14px;
+    }
+    .search-modal.open { display: flex; }
+    .search-box-card {
+      background: var(--card); width: 100%; max-width: 520px; border-radius: 22px;
+      padding: 16px; box-shadow: var(--shadow-md);
+    }
+    .search-row { display: flex; gap: 8px; }
+    .search-input {
+      flex: 1; background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 11px 14px; font-family: inherit; font-size: 0.92rem; outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
+
+    /* ==================== SLIDE-UP CART DRAWER ==================== */
+    .backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(20,19,22,0.55);
+      backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity 0.35s;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%) translateY(100%);
+      width: 100%; max-width: 540px; max-height: 92dvh; background: var(--bg);
+      border-radius: 28px 28px 0 0; z-index: 110; display: flex; flex-direction: column;
+      transition: transform 0.45s var(--ease); overflow: hidden;
+    }
+    .drawer.open { transform: translateX(-50%) translateY(0); }
+    .drawer-head {
+      padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); background: var(--bg);
+    }
+    .drawer-scroll { overflow-y: auto; padding: 16px 18px calc(24px + env(safe-area-inset-bottom)); flex: 1; }
+
+    .c-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 11px; display: flex; align-items: center; gap: 11px; margin-bottom: 10px;
+    }
+    .c-item img { width: 58px; height: 58px; border-radius: 12px; object-fit: cover; }
+    .c-info { flex: 1; min-width: 0; }
+    .c-name { font-size: 0.88rem; font-weight: 800; }
+    .c-var { font-size: 0.74rem; color: var(--gold-dark); font-weight: 700; }
+    .c-price { font-size: 0.84rem; font-weight: 800; margin-top: 2px; }
+    .qty-box { display: flex; align-items: center; gap: 6px; background: var(--bg); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+    .qty-btn { width: 25px; height: 25px; border: none; background: var(--card); border-radius: 7px; font-weight: 800; cursor: pointer; }
+
+    .block { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 15px; margin-bottom: 12px; }
+    .block-h { font-size: 0.88rem; font-weight: 800; margin-bottom: 10px; }
+    .f-group { margin-bottom: 10px; }
+    .f-group:last-child { margin-bottom: 0; }
+    .f-label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; }
+    .f-input, .f-select, .f-textarea {
+      width: 100%; background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; font-family: inherit; font-size: 0.86rem; font-weight: 600; outline: none;
+    }
+    .f-input:focus, .f-select:focus, .f-textarea:focus { border-color: var(--gold); background: #FFF; }
+    .f-input.err { border-color: var(--danger); }
+
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pay-opt {
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 10px; text-align: center; cursor: pointer; font-size: 0.78rem; font-weight: 800;
+    }
+    .pay-opt.active { background: var(--gold-soft); border-color: var(--gold); }
+
+    .sum-row { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--ink-soft); margin-bottom: 6px; font-weight: 600; }
+    .sum-row.total { border-top: 1px solid var(--border); padding-top: 9px; margin-top: 8px; font-size: 1.02rem; font-weight: 900; color: var(--ink); }
+
+    .btn-wa {
+      width: 100%; background: linear-gradient(135deg, #25D366, #16A34A); color: #FFF;
+      border: none; padding: 14px; border-radius: 16px; font-family: inherit; font-size: 0.94rem;
+      font-weight: 900; cursor: pointer; box-shadow: 0 10px 24px rgba(37,211,102,0.3);
+    }
+
+    /* ==================== BOTTOM APP NAV ==================== */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 85;
+      background: rgba(251, 249, 246, 0.94); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--ink-soft); font-family: inherit;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--ink); }
+
+    .toast {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      background: #141316; color: #FFF; padding: 9px 18px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none; transition: 0.3s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body class="preloading">
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="pre-wordmark">Lucille<span>.</span></div>
+    <div class="pre-sub">PERFUMES &amp; COSMETICS</div>
+    <div class="pre-bar"><i></i></div>
+  </div>
+
+  <!-- TOP ANNOUNCEMENT -->
+  <div class="top-strip">
+    ✦ المنصة الرسمية للسوق السوري • <b>تعمل بدون VPN</b> • شحن مجاني للطلبات فوق <b>75$</b>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-logo">Lucille<span>.</span></span>
+        <span class="brand-tag">PERFUMES • SYRIA</span>
+      </a>
+      <div class="header-actions">
+        <button class="curr-btn" id="currencyBtn" onclick="toggleCurrency()">العملة: ل.س</button>
+        <button class="icon-btn" onclick="openSearch()" aria-label="بحث">🔍</button>
+        <button class="icon-btn" onclick="openDrawer()" aria-label="السلة">
+          🛍️ <span class="badge-dot" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- EDITORIAL HERO -->
+  <section class="hero" id="top">
+    <img class="hero-bg" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1400&q=85" alt="Lucille Luxury Perfumes" />
+    <div class="hero-content">
+      <span class="hero-kicker">✦ إصدار إسطنبول • الآن في سوريا</span>
+      <h1 class="hero-title">عطورٌ تُوقّع حضورك قبل أن تتكلم</h1>
+      <p class="hero-desc">تشكيلة Lucille الفاخرة من العطور الفرنسية والتركية المركّزة ومعطرات المنازل بالعيدان، مع تغليف هدايا مجاني وتوصيل سريع لكافة المحافظات السورية.</p>
+      <div class="hero-btns">
+        <a href="#catalog" class="btn-luxury">تسوّق التشكيلة ❮</a>
+        <a href="#finder" class="btn-outline-light">اكتشف عطرك المفضل</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- INTERACTIVE SCENT FINDER -->
+    <section class="scent-finder" id="finder">
+      <div class="sf-head">
+        <div>
+          <h2 class="sf-title">دع نوتتك المفضلة تقودك</h2>
+          <p class="sf-sub">فلتر التشكيلة حسب الفئة والطابع العطري بلمسة واحدة</p>
+        </div>
+      </div>
+
+      <div class="sf-row-label">الفئة:</div>
+      <div class="pills-scroll" id="catPills"></div>
+
+      <div class="sf-row-label">النوتة والطابع العطري:</div>
+      <div class="pills-scroll" id="notePills"></div>
+    </section>
+
+    <!-- CATALOG -->
+    <section id="catalog">
+      <div class="catalog-meta">
+        <span id="resultsCount">جاري عرض التشكيلة...</span>
+        <span style="color:var(--gold-dark); font-weight:800;">✦ فحص قبل الاستلام</span>
+      </div>
+      <div class="grid" id="productsGrid"></div>
+    </section>
+
+    <!-- FREE GIFT MESSAGE BANNER -->
+    <section class="gift-banner">
+      <h3>🎁 أضف كلماتك إلى هديتك مجاناً</h3>
+      <p>يمكنك كتابة رسالة إهداء خاصة داخل السلة وسنقوم بطباعتها على كرت Lucille الفاخر وإرفاقها مع طلبك دون أي تكلفة إضافية.</p>
+    </section>
+
+  </main>
+
+  <!-- SEARCH MODAL -->
+  <div class="search-modal" id="searchModal" onclick="if(event.target===this) closeSearch()">
+    <div class="search-box-card">
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث باسم العطر أو النوتة (عود، فانيليا، Velviste...)" oninput="renderProducts()" />
+        <button class="btn-add" onclick="closeSearch()">تم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART & SYRIAN CHECKOUT DRAWER -->
+  <div class="backdrop" id="backdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h3 style="font-weight:900; font-size:1.05rem;">سلة Lucille • إتمام الطلب</h3>
+      <button class="icon-btn" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="drawer-scroll">
+      <div id="cartList"></div>
+
+      <div id="checkoutBox">
+        <div class="block">
+          <div class="block-h">🎁 أضف كلماتك إلى هديتك (مجاني - اختياري)</div>
+          <textarea id="giftMsg" class="f-textarea" rows="2" placeholder="اكتب عبارة إهداء لتُطبع على كرت Lucille الفاخر..."></textarea>
+        </div>
+
+        <div class="block">
+          <div class="block-h">📍 بيانات التوصيل في سوريا</div>
+          <div class="f-group">
+            <label class="f-label">الاسم الكامل</label>
+            <input type="text" id="cName" class="f-input" placeholder="الاسم والكنية" />
+          </div>
+          <div class="f-group">
+            <label class="f-label">رقم الموبايل السوري</label>
+            <input type="tel" id="cPhone" class="f-input" placeholder="09xxxxxxxx" dir="ltr" style="text-align:right;" />
+          </div>
+          <div class="f-group">
+            <label class="f-label">المحافظة</label>
+            <select id="cGov" class="f-select" onchange="renderCart()"></select>
+          </div>
+          <div class="f-group">
+            <label class="f-label">العنوان بالتفصيل</label>
+            <input type="text" id="cAddr" class="f-input" placeholder="المنطقة، الشارع، أقرب معلم" />
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-h">💳 طريقة الدفع</div>
+          <div class="pay-grid">
+            <div class="pay-opt active" id="payCod" onclick="setPay('cod')">💵 نقداً عند الاستلام</div>
+            <div class="pay-opt" id="paySham" onclick="setPay('sham')">📱 شام كاش / سيريتل كاش</div>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="sum-row"><span>المجموع الفرعي</span><span id="sumSub">0</span></div>
+          <div class="sum-row"><span id="sumShipLbl">أجور التوصيل</span><span id="sumShip">0</span></div>
+          <div class="sum-row total"><span>الإجمالي النهائي</span><span id="sumTotal">0</span></div>
+        </div>
+
+        <button class="btn-wa" onclick="sendWhatsApp()">💬 تأكيد وإرسال الطلب عبر واتساب</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- BOTTOM APP NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏛️</span>الرئيسية</button>
+    <button class="nav-btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})"><span>✨</span>تسوق</button>
+    <button class="nav-btn" onclick="openSearch()"><span>🔍</span>بحث</button>
+    <button class="nav-btn" onclick="openDrawer()"><span>🛍️</span>السلة (<b id="navCartCount">0</b>)</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+    <script>
+    const WHATSAPP_NUM = "963992761156"; // رقم واتساب الشركة (تقدر تعدله بأي وقت)
+    const USD_RATE = 13500;              // سعر الصرف التقريبي لعرض الليرة السورية
+    const FREE_SHIP_USD = 75;
+
+    const GOVS = [
+      { name: "دمشق", usd: 2 },
+      { name: "ريف دمشق", usd: 3 },
+      { name: "حلب", usd: 4 },
+      { name: "حمص", usd: 3.5 },
+      { name: "حماة", usd: 3.5 },
+      { name: "اللاذقية", usd: 4 },
+      { name: "طرطوس", usd: 4 },
+      { name: "السويداء", usd: 3.5 },
+      { name: "درعا", usd: 3.5 }
+    ];
+
+    const CATS = [
+      { id: "all", label: "الكل" },
+      { id: "women", label: "نسائي" },
+      { id: "men", label: "رجالي" },
+      { id: "unisex", label: "للجنسين" },
+      { id: "home", label: "معطرات منزل" }
+    ];
+
+    const NOTES = [
+      { id: "all", label: "جميع النوتات" },
+      { id: "floral", label: "🌸 زهري ناعم" },
+      { id: "woody", label: "🪵 خشبي وعود" },
+      { id: "vanilla", label: "✨ فانيليا وعنبر" },
+      { id: "fresh", label: "🍋 منعش وحمضيات" }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: "velviste", en: "Velviste", ar: "أو دو بارفان • أنوثة مخملية",
+        cat: "women", note: "floral", tag: "الأكثر مبيعاً",
+        notesText: "ياسمين أبيض، كمثرى ناضجة، مسك ناعم وخشب الصندل.",
+        img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=85",
+        sizes: [{ label: "50 مل", usd: 26 }, { label: "100 مل", usd: 42 }]
+      },
+      {
+        id: "orbitalis", en: "Orbitalis", ar: "أو دو بارفان • فخامة شرقية",
+        cat: "unisex", note: "woody", tag: "إصدار خاص",
+        notesText: "عود مدخّن، زعفران، جلد فاخر ولمسة عنبر دافئ.",
+        img: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=85",
+        sizes: [{ label: "50 مل", usd: 29 }, { label: "100 مل", usd: 46 }]
+      },
+      {
+        id: "honey-water", en: "Honey Water", ar: "أو دو بارفان • دفء العسل والفانيليا",
+        cat: "women", note: "vanilla", tag: "ثبات عالي",
+        notesText: "عسل طبيعي، فانيليا مدغشقر، زهر البرتقال وحبوب التونكا.",
+        img: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=700&q=85",
+        sizes: [{ label: "50 مل", usd: 25 }, { label: "100 مل", usd: 40 }]
+      },
+      {
+        id: "fiero", en: "Fiero", ar: "أو دو بارفان • حضور رجالي طاغٍ",
+        cat: "men", note: "fresh", tag: "رجالي فاخر",
+        notesText: "برغموت إيطالي، فلفل وردي، أخشاب الأرز وأمبروكسان.",
+        img: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=700&q=85",
+        sizes: [{ label: "50 مل", usd: 27 }, { label: "100 مل", usd: 44 }]
+      },
+      {
+        id: "majeste", en: "Majesté Élégante", ar: "أو دو بارفان • كلاسيكية ملكية",
+        cat: "unisex", note: "vanilla", tag: "مختار من التشكيلة",
+        notesText: "عنبر ذهبي، قرفة دافئة، باتشولي وفانيليا ناعمة.",
+        img: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=700&q=85",
+        sizes: [{ label: "50 مل", usd: 28 }, { label: "100 مل", usd: 45 }]
+      },
+      {
+        id: "lavory-diffuser", en: "Lavory Reed Diffuser", ar: "معطر منزل بالعيدان الخشبية",
+        cat: "home", note: "floral", tag: "للمنزل والمكاتب",
+        notesText: "خزامى فرنسية، قطن نقي ومسك أبيض يمنح المكان هدوءاً يدوم أسابيع.",
+        img: "https://images.unsplash.com/photo-1602928321679-560bb453f190?auto=format&fit=crop&w=700&q=85",
+        sizes: [{ label: "120 مل", usd: 18 }, { label: "250 مل", usd: 30 }]
+      }
+    ];
+
+    let currency = "SYP";
+    let activeCat = "all";
+    let activeNote = "all";
+    let selectedSize = {};
+    let cart = [];
+    let payMethod = "cod";
+
+    PRODUCTS.forEach(p => { selectedSize[p.id] = 0; });
+
+    function fmtPrice(usd) {
+      if (currency === "USD") return `$${Number(usd).toFixed(usd % 1 ? 1 : 0)}`;
+      const syp = Math.round((usd * USD_RATE) / 1000) * 1000;
+      return syp.toLocaleString("en-US") + " ل.س";
+    }
+
+    let tmr;
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function toggleCurrency() {
+      currency = currency === "SYP" ? "USD" : "SYP";
+      document.getElementById("currencyBtn").textContent = currency === "SYP" ? "العملة: ل.س" : "العملة: $";
+      populateGovs();
+      renderProducts();
+      renderCart();
+    }
+
+    function renderFilters() {
+      document.getElementById("catPills").innerHTML = CATS.map(c =>
+        `<button class="pill ${activeCat === c.id ? 'active' : ''}" onclick="activeCat='${c.id}';renderFilters();renderProducts();">${c.label}</button>`
+      ).join("");
+      document.getElementById("notePills").innerHTML = NOTES.map(n =>
+        `<button class="pill ${activeNote === n.id ? 'active' : ''}" onclick="activeNote='${n.id}';renderFilters();renderProducts();">${n.label}</button>`
+      ).join("");
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const list = PRODUCTS.filter(p => {
+        const mCat = activeCat === "all" || p.cat === activeCat;
+        const mNote = activeNote === "all" || p.note === activeNote;
+        const mQ = !q || p.en.toLowerCase().includes(q) || p.ar.includes(q) || p.notesText.includes(q);
+        return mCat && mNote && mQ;
+      });
+
+      document.getElementById("resultsCount").textContent = `عرض ${list.length} من أصل ${PRODUCTS.length} منتجات`;
+      const grid = document.getElementById("productsGrid");
+
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--ink-soft);">لا توجد عطور مطابقة لهذا الاختيار، جرّب نوتة أخرى.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const sIdx = selectedSize[p.id];
+        const currSize = p.sizes[sIdx];
+        const catLabel = CATS.find(c => c.id === p.cat)?.label || "";
+        return `
+          <article class="p-card">
+            <div class="p-media">
+              <img src="${p.img}" alt="${p.en}" loading="lazy" />
+              <span class="p-tag">${p.tag}</span>
+              <span class="p-cat-chip">${catLabel}</span>
+            </div>
+            <div class="p-body">
+              <div class="p-en">${p.en}</div>
+              <div class="p-ar">${p.ar}</div>
+              <p class="p-notes">${p.notesText}</p>
+              <div class="size-row">
+                ${p.sizes.map((s, i) => `
+                  <button type="button" class="size-btn ${sIdx === i ? 'active' : ''}" onclick="selectedSize['${p.id}']=${i};renderProducts();">${s.label}</button>
+                `).join("")}
+              </div>
+              <div class="p-footer">
+                <span class="p-price">${fmtPrice(currSize.usd)}</span>
+                <button type="button" class="btn-add" onclick="addCart('${p.id}')">+ أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addCart(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      const sz = p.sizes[selectedSize[id]];
+      const key = `${id}_${sz.label}`;
+      const ex = cart.find(i => i.key === key);
+      if (ex) ex.qty++;
+      else cart.push({ key, en: p.en, size: sz.label, usd: sz.usd, img: p.img, qty: 1 });
+      renderCart();
+      toast(`تمت إضافة ${p.en} (${sz.label}) للسلة ✨`);
+    }
+
+    function chgQty(key, d) {
+      const it = cart.find(i => i.key === key);
+      if (!it) return;
+      it.qty += d;
+      if (it.qty <= 0) cart = cart.filter(i => i.key !== key);
+      renderCart();
+    }
+
+    function populateGovs() {
+      const sel = document.getElementById("cGov");
+      const prev = sel.value || GOVS[0].name;
+      sel.innerHTML = GOVS.map(g => `<option value="${g.name}" ${g.name === prev ? 'selected' : ''}>${g.name} — ${fmtPrice(g.usd)}</option>`).join("");
+    }
+
+    function renderCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const subUsd = cart.reduce((s, i) => s + (i.usd * i.qty), 0);
+      document.getElementById("cartBadge").textContent = count;
+      document.getElementById("navCartCount").textContent = count;
+
+      const listEl = document.getElementById("cartList");
+      const box = document.getElementById("checkoutBox");
+      if (!cart.length) {
+        listEl.innerHTML = `<div style="text-align:center;padding:34px 12px;color:var(--ink-soft);">🛍️ سلتك فارغة حالياً، اختر عطرك المفضل من التشكيلة.</div>`;
+        box.style.display = "none";
+        return;
+      }
+      box.style.display = "block";
+      listEl.innerHTML = cart.map(i => `
+        <div class="c-item">
+          <img src="${i.img}" alt="${i.en}" />
+          <div class="c-info">
+            <div class="c-name">${i.en}</div>
+            <div class="c-var">الحجم: ${i.size}</div>
+            <div class="c-price">${fmtPrice(i.usd * i.qty)}</div>
+          </div>
+          <div class="qty-box">
+            <button class="qty-btn" onclick="chgQty('${i.key}',1)">+</button>
+            <span style="font-size:0.84rem;font-weight:800;min-width:18px;text-align:center;">${i.qty}</span>
+            <button class="qty-btn" onclick="chgQty('${i.key}',-1)">${i.qty === 1 ? '×' : '−'}</button>
+          </div>
+        </div>
+      `).join("");
+
+      const govName = document.getElementById("cGov").value || GOVS[0].name;
+      const gov = GOVS.find(g => g.name === govName) || GOVS[0];
+      const isFree = subUsd >= FREE_SHIP_USD;
+      const shipUsd = isFree ? 0 : gov.usd;
+
+      document.getElementById("sumSub").textContent = fmtPrice(subUsd);
+      document.getElementById("sumShipLbl").textContent = `أجور التوصيل (${govName})`;
+      document.getElementById("sumShip").innerHTML = isFree ? `<span style="color:var(--success);font-weight:800;">مجاني 🎉</span>` : fmtPrice(shipUsd);
+      document.getElementById("sumTotal").textContent = fmtPrice(subUsd + shipUsd);
+    }
+
+    function setPay(m) {
+      payMethod = m;
+      document.getElementById("payCod").classList.toggle("active", m === "cod");
+      document.getElementById("paySham").classList.toggle("active", m === "sham");
+    }
+
+    function sendWhatsApp() {
+      if (!cart.length) return;
+      const name = document.getElementById("cName").value.trim();
+      const phone = document.getElementById("cPhone").value.trim();
+      const addr = document.getElementById("cAddr").value.trim();
+      const govName = document.getElementById("cGov").value;
+      const gift = document.getElementById("giftMsg").value.trim();
+
+      if (name.length < 2 || phone.length < 8 || addr.length < 3) {
+        toast("يرجى إكمال الاسم ورقم الموبايل والعنوان");
+        return;
+      }
+
+      const subUsd = cart.reduce((s, i) => s + (i.usd * i.qty), 0);
+      const gov = GOVS.find(g => g.name === govName) || GOVS[0];
+      const shipUsd = subUsd >= FREE_SHIP_USD ? 0 : gov.usd;
+      const orderId = Math.floor(1000 + Math.random() * 9000);
+
+      const itemsStr = cart.map((i, idx) => `${idx + 1}. *${i.en}* (${i.size}) × ${i.qty} = ${fmtPrice(i.usd * i.qty)}`).join("\n");
+      const msg = [
+        `✦ *طلب جديد — Lucille. Syria* ✦`,
+        `🔖 رقم الطلب: *#${orderId}*`,
+        `━━━━━━━━━━━━━━`,
+        `👤 الاسم: ${name}`,
+        `📞 الموبايل: ${phone}`,
+        `📍 المحافظة: ${govName} — ${addr}`,
+        `━━━━━━━━━━━━━━`,
+        `🛍️ *العطور المطلوبة:*`,
+        itemsStr,
+        gift ? `\n🎁 *رسالة كرت الإهداء:*\n"${gift}"` : "",
+        `━━━━━━━━━━━━━━`,
+        `💳 الدفع: ${payMethod === 'cod' ? 'نقداً عند الاستلام 💵' : 'شام كاش / سيريتل كاش 📱'}`,
+        `🚚 التوصيل: ${shipUsd === 0 ? 'مجاني 🎉' : fmtPrice(shipUsd)}`,
+        `💎 *الإجمالي النهائي: ${fmtPrice(subUsd + shipUsd)}*`
+      ].filter(Boolean).join("\n");
+
+      window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+
+    function openDrawer() { document.getElementById("backdrop").classList.add("open"); document.getElementById("drawer").classList.add("open"); }
+    function closeDrawer() { document.getElementById("backdrop").classList.remove("open"); document.getElementById("drawer").classList.remove("open"); }
+    function openSearch() { document.getElementById("searchModal").classList.add("open"); document.getElementById("searchInput").focus(); }
+    function closeSearch() { document.getElementById("searchModal").classList.remove("open"); }
+
+    (function init() {
+      populateGovs();
+      renderFilters();
+      renderProducts();
+      renderCart();
+      setTimeout(() => {
+        document.getElementById("preloader").classList.add("hide");
+        document.body.classList.remove("preloading");
+      }, 1300);
+    })();
+  </script>
+</body>
+</html>
